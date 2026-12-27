@@ -1,5 +1,5 @@
 {
   "extends": "@vue/tsconfig/tsconfig.dom.json",
   "compilerOptions": { "lib": ["ES2023", "DOM", "DOM.Iterable"] },
-  "include": ["src", "tests", ".storybook"]
+  "include": ["src", "tests", ".storybook/**/*"]
 }

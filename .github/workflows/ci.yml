@@ -39,7 +39,7 @@ jobs:
       - run: vp exec playwright install --with-deps chromium
         working-directory: apps/web
       - run: vp run visual:update
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: visual-baselines-linux
           path: apps/web/visual/baselines/linux
