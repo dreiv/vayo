@@ -8,9 +8,8 @@ import { expectNoAxeViolations } from './support/a11y.ts';
 import { renderApp } from './support/app.ts';
 
 describe('hotel page', () => {
-  it('opens from the results and links back to the same search (D6)', async () => {
+  it('opens from the results and links back to the same search', async () => {
     const searches: string[] = [];
-    // Records each list request, then lets the usual handler answer it.
     worker.use(
       http.get('*/api/v1/hotels', ({ request }) => {
         searches.push(new URL(request.url).search);
@@ -34,7 +33,7 @@ describe('hotel page', () => {
     expect(router.currentRoute.value.query).toEqual({ query: 'guest', page: '2' });
   });
 
-  it('shows a failed load with a way back and never retries by itself (D7)', async () => {
+  it('shows a failed load with a way back and never retries by itself', async () => {
     let requests = 0;
     worker.use(
       http.get('*/api/v1/hotels/:hotelId', () => {

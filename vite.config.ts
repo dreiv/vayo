@@ -36,7 +36,7 @@ export default defineConfig({
       // Needs PostgreSQL (`vp run services:up`); it builds, fills and serves its own stack.
       e2e: { command: 'vp exec playwright test', cwd: 'apps/web', cache: false },
       lighthouse: { command: 'vp exec lhci autorun', cwd: 'apps/web', cache: false },
-      // Builds Storybook, then screenshots every story and runs axe on each. Not in `ready` or CI.
+      // Builds Storybook, then screenshots every story and runs axe on each. Not in `ready`.
       visual: {
         command:
           'pnpm --filter @vayo/web build-storybook && vp exec playwright test --config=playwright.visual.config.ts',

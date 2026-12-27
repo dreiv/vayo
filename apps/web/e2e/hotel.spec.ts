@@ -1,7 +1,6 @@
 import { expect, expectNoAxeViolations, test } from './support/fixtures.ts';
 
 test('an unknown hotel says so and links back', async ({ page }) => {
-  // A real 404 from the API.
   await page.goto('/hotels/00000000-0000-4000-8000-000000000099');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Hotel not found');
   await expect(page).toHaveTitle('Hotel not found · Vayo');
@@ -13,7 +12,6 @@ test('an unknown hotel says so and links back', async ({ page }) => {
 });
 
 test('a malformed hotel id is not found either', async ({ page }) => {
-  // The API answers 400 to this one.
   await page.goto('/hotels/not-a-uuid');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Hotel not found');
 });

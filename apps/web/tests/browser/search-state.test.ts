@@ -18,7 +18,7 @@ const StaysMounted = defineComponent({
 });
 
 describe('useSearchState', () => {
-  it('ignores the URL of another page while still mounted (D6)', async () => {
+  it('ignores the URL of another page while still mounted', async () => {
     const router = createAppRouter(createMemoryHistory());
     await router.push('/?query=guest&page=2');
     const pinia = createPinia();

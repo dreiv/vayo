@@ -6,7 +6,7 @@ import { parseSearchQuery, toLocationQuery, type SearchState } from './search-qu
 
 const searchRoute = (state: SearchState) => ({ name: 'search', query: toLocationQuery(state) });
 
-/** Search state lives in the URL (D6). The route only drives it on the search page. */
+/** Search state lives in the URL. The route only drives it on the search page. */
 export function useSearchState() {
   const route = useRoute();
   const router = useRouter();
@@ -27,10 +27,9 @@ export function useSearchState() {
 
   return {
     state,
-    /** A new search always starts on page 1. */
     search: (query: string) => router.push(searchRoute({ query, page: 1 })),
     showPage: (page: number) => router.push(searchRoute({ query: state.value.query, page })),
-    /** Corrects an out-of-range page without adding a history entry. */
+    /** Replaces rather than pushes, so a correction adds no step to go back through. */
     correctPage: (page: number) => router.replace(searchRoute({ query: state.value.query, page })),
   };
 }

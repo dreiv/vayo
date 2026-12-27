@@ -17,7 +17,6 @@ const StoryIndexSchema = z.object({
   ),
 });
 
-// The built Storybook index, read once: it lists every story with its id and title.
 const raw = JSON.parse(
   readFileSync(fileURLToPath(new URL('../storybook-static/index.json', import.meta.url)), 'utf8'),
 );

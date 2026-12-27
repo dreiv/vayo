@@ -14,7 +14,7 @@ const lastSearch = useLastSearch();
 const { data: hotel, error } = useQuery({
   key: () => ['hotel', props.hotelId],
   query: ({ signal }) => fetchHotel(props.hotelId, signal),
-  // D7: an error stays until the visitor acts, so nothing retries behind their back.
+  // An error stays until the visitor acts, so nothing retries behind their back.
   refetchOnWindowFocus: false,
   refetchOnReconnect: false,
 });

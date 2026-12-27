@@ -14,7 +14,6 @@ defineProps<{ hotels: Hotel[] }>();
     >
       <p class="text-xs font-semibold tracking-wider text-brass uppercase">{{ hotel.location }}</p>
       <h2 class="text-xl font-semibold">
-        <!-- The stretched ::after makes the whole card clickable. -->
         <RouterLink
           :to="{ name: 'hotel', params: { hotelId: hotel.id } }"
           class="after:absolute after:inset-0"

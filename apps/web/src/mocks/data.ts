@@ -38,5 +38,4 @@ const guesthouses = Array.from({ length: 27 }, (_, index): Hotel => {
   };
 });
 
-/** In the API's order: by name. */
 export const hotels = [...seeded, ...guesthouses].toSorted((a, b) => a.name.localeCompare(b.name));

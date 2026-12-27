@@ -1,6 +1,6 @@
 @import 'tailwindcss';
 
-/* Palette and type (D4): warm paper, deep ink, hotel-door green and brass. System fonts only. */
+/* Palette and type: warm paper, deep ink, hotel-door green and brass. System fonts only. */
 @theme {
   --color-paper: #f6f1e7;
   --color-card: #fffcf5;

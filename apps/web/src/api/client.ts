@@ -15,7 +15,6 @@ export class ApiError extends Error {
   }
 }
 
-/** GET `path` from the API and check the body against the shared contract. */
 export async function getJson<T>(path: string, schema: z.ZodType<T>, signal: AbortSignal) {
   const response = await fetch(`${baseUrl}${path}`, {
     headers: { accept: 'application/json' },

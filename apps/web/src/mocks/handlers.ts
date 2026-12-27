@@ -3,7 +3,7 @@ import { http, HttpResponse } from 'msw';
 
 import { hotels } from './data.ts';
 
-// Shared by `dev:mock`, the browser tests and, later, Storybook.
+// Shared by `dev:mock`, the browser tests and Storybook.
 
 export function problem(status: number, title: string) {
   return HttpResponse.json<ProblemDetails>(

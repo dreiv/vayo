@@ -5,7 +5,6 @@ const props = defineProps<{ query: string }>();
 const emit = defineEmits<{ search: [query: string] }>();
 
 const draft = shallowRef('');
-// Follow the URL: back and forward, or a location fob.
 watch(
   () => props.query,
   (query) => {

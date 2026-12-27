@@ -56,8 +56,8 @@ pnpm --filter @vayo/web dev:mock  # web app on mocks, no API or database
 
 `vp run ready` runs `vp check` (format, types, and lint where warnings fail), `typecheck`, `knip`,
 `test`, `build` and `size` (250 kB JavaScript and 50 kB CSS, compressed). It must pass before work is
-delivered. `vp run lighthouse` is separate. CI runs only `ready` and the visual baseline job, so run
-E2E, visual and Lighthouse locally when behaviour or looks change.
+delivered. `vp run lighthouse` is separate. CI runs only `ready`, so run E2E, visual and Lighthouse
+locally when behaviour or looks change.
 
 ## Conventions
 
@@ -94,7 +94,7 @@ Off unless `OTEL_ENABLED=true` (see the README). It breaks quietly, so keep thes
   `$env:KNIP_DISABLE_RAW_TRANSFER='1'; pnpm run ready`
 - The size budgets are for compressed files; the raw JavaScript is far larger.
 - Visual baselines are per platform, `apps/web/visual/baselines/<platform>/<project>/<story>.png`,
-  and only `win32` is committed. The threshold is 0, so update them only for an intended change.
+  and only `linux` is committed. The threshold is 0, so update them only for an intended change.
 - The pre-commit hook checks staged files only. Staging `apps/web/.storybook/preview.ts` on its own
   can fail with TS2882; `VP_GIT_HOOKS=0` skips the hook.
 - With Docker in WSL, a VM restart makes the API answer 500 for a moment. Retry before debugging.

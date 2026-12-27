@@ -117,9 +117,9 @@ build to `apps/web/storybook-static`.
 (and of the page stories at a phone viewport too), and runs axe on each. It is not part of `ready`.
 
 Baselines are platform-specific, because system fonts render differently on each OS, and live under
-`apps/web/visual/baselines/{platform}`. Only the `win32` baselines are committed. CI does not compare
-screenshots: its `visual` job regenerates the Linux baselines and uploads them as the
-`visual-baselines-linux` artifact. On a platform without committed baselines, generate your own with:
+`apps/web/visual/baselines/{platform}`. Only the `linux` baselines are committed, and CI does not run
+this job: run it locally when you change how a page or component looks. On a platform without
+committed baselines, generate your own with:
 
 ```sh
 pnpm exec vp run visual:update
