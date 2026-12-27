@@ -1,24 +1,66 @@
 {
   "name": "@vayo/web",
-  "version": "0.0.0",
   "private": true,
   "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
   "scripts": {
     "dev": "vp dev",
+    "dev:mock": "vp dev --mode mock",
     "build": "vp build",
-    "typecheck": "vue-tsc -b",
-    "test": "vp test --passWithNoTests"
+    "preview": "vp preview",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json && tsc --noEmit -p e2e/tsconfig.json",
+    "test": "vp test",
+    "size": "size-limit",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
   },
   "dependencies": {
-    "vue": "^3.5.47"
+    "@pinia/colada": "catalog:",
+    "@vayo/contracts": "workspace:*",
+    "pinia": "catalog:",
+    "reka-ui": "catalog:",
+    "vue": "catalog:",
+    "vue-router": "catalog:",
+    "zod": "catalog:"
   },
   "devDependencies": {
-    "@types/node": "^26.6.12",
-    "@vitejs/plugin-vue": "^6.1.1",
-    "@vue/tsconfig": "^0.9.1",
+    "@axe-core/playwright": "catalog:",
+    "@lhci/cli": "catalog:",
+    "@playwright/test": "catalog:",
+    "@size-limit/file": "catalog:",
+    "@storybook/addon-a11y": "catalog:",
+    "@storybook/vue3-vite": "catalog:",
+    "@tailwindcss/vite": "catalog:",
+    "@types/node": "catalog:",
+    "@vayo/db": "workspace:*",
+    "@vitejs/plugin-vue": "catalog:",
+    "@vitest/browser-playwright": "catalog:",
+    "@vue/tsconfig": "catalog:",
+    "axe-core": "catalog:",
+    "msw": "catalog:",
+    "playwright": "catalog:",
+    "size-limit": "catalog:",
+    "storybook": "catalog:",
+    "tailwindcss": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
     "vite-plus": "catalog:",
-    "vue-tsc": "^3.4.1"
-  }
+    "vitest": "catalog:",
+    "vitest-browser-vue": "catalog:",
+    "vue-tsc": "catalog:"
+  },
+  "size-limit": [
+    {
+      "name": "JavaScript",
+      "path": "dist/assets/*.js",
+      "limit": "250 kB"
+    },
+    {
+      "name": "CSS",
+      "path": "dist/assets/*.css",
+      "limit": "50 kB"
+    }
+  ]
 }

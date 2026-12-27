@@ -1,0 +1,27 @@
+name: vayo
+
+services:
+  postgres:
+    image: postgres:19-alpine
+    environment:
+      POSTGRES_USER: vayo
+      POSTGRES_PASSWORD: vayo
+      POSTGRES_DB: vayo
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U vayo -d vayo']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  jaeger:
+    image: jaegertracing/jaeger:2.23.0
+    ports:
+      - '16686:16686'
+      - '4318:4318'
+
+volumes:
+  postgres-data:

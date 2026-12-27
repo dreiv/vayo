@@ -1,0 +1,15 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema-jsonc.json",
+  // Root tasks in vite.config.ts run these inside the workspace that installs them.
+  "ignoreBinaries": ["drizzle-kit", "lhci", "playwright"],
+  // The catalog is pinned ahead of later phases (tracing), so report unused entries without failing.
+  "rules": { "catalog": "warn" },
+  "workspaces": {
+    // Knip has no Lighthouse CI plugin, so it cannot see who uses @lhci/cli.
+    // The Storybook config and the visual harness are entry points knip cannot see on its own.
+    "apps/web": {
+      "entry": ["lighthouserc.cjs", "playwright.visual.config.ts", ".storybook/**", "visual/**"],
+      "ignoreDependencies": ["@lhci/cli"],
+    },
+  },
+}

@@ -6,9 +6,11 @@
     ".": "./src/index.ts"
   },
   "scripts": {
-    "test": "vp test --passWithNoTests"
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vp test"
   },
   "devDependencies": {
+    "typescript": "catalog:",
     "vite-plus": "catalog:"
   }
 }

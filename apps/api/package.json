@@ -6,13 +6,31 @@
     "#/*": "./src/*"
   },
   "scripts": {
-    "dev": "node --watch src/main.ts",
+    "dev": "node --watch --env-file-if-exists=.env --import ./src/instrumentation.ts src/main.ts",
+    "start": "node --env-file-if-exists=.env --import ./src/instrumentation.ts src/main.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vp test"
   },
   "dependencies": {
-    "express": "catalog:"
+    "@opentelemetry/exporter-trace-otlp-http": "catalog:",
+    "@opentelemetry/instrumentation": "catalog:",
+    "@opentelemetry/instrumentation-express": "catalog:",
+    "@opentelemetry/instrumentation-http": "catalog:",
+    "@opentelemetry/instrumentation-pg": "catalog:",
+    "@opentelemetry/sdk-node": "catalog:",
+    "@vayo/contracts": "workspace:*",
+    "@vayo/db": "workspace:*",
+    "@vayo/domain": "workspace:*",
+    "cors": "catalog:",
+    "drizzle-orm": "catalog:",
+    "express": "catalog:",
+    "express-rate-limit": "catalog:",
+    "import-in-the-middle": "catalog:",
+    "zod": "catalog:"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "catalog:",
+    "@types/cors": "catalog:",
     "@types/express": "catalog:",
     "@types/node": "catalog:",
     "@types/supertest": "catalog:",

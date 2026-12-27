@@ -10,12 +10,24 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+coverage
 *.local
+*.tsbuildinfo
+
+# Test and report output
+playwright-report
+test-results
+storybook-static
+__screenshots__
+.vitest-attachments
+.vitest
+.lighthouseci
 
 # dotenv environment variable files
 .env
 .env.*
 !.env.example
+!.env.mock
 
 # Editor directories and files
 .vscode/*

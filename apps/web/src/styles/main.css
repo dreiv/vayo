@@ -1,0 +1,74 @@
+@import 'tailwindcss';
+
+/* Palette and type (D4): warm paper, deep ink, hotel-door green and brass. System fonts only. */
+@theme {
+  --color-paper: #f6f1e7;
+  --color-card: #fffcf5;
+  --color-ink: #1d2b36;
+  --color-muted: #525d68;
+  --color-line: #ddd2bc;
+  --color-brand: #1f4e45;
+  --color-brand-strong: #163a33;
+  --color-brass: #7a5816;
+  --color-brass-soft: #f0e2bf;
+
+  --font-display:
+    'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, ui-serif, serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2 {
+    @apply font-display;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brass);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .button {
+    @apply cursor-pointer rounded-lg bg-brand px-5 py-2.5 font-medium text-white hover:bg-brand-strong disabled:cursor-wait disabled:opacity-70;
+  }
+
+  .link {
+    @apply text-brand underline underline-offset-4 hover:text-brand-strong;
+  }
+
+  /* Location filter shaped like a hotel key fob: a brass tag with a ring hole. */
+  .fob {
+    @apply inline-flex cursor-pointer items-center gap-2 rounded-full border border-brass/60 bg-card py-1.5 pr-4 pl-2.5 text-sm font-medium text-ink hover:bg-brass-soft;
+
+    &::before {
+      content: '';
+      @apply size-2.5 rounded-full border-2 border-brass bg-paper;
+    }
+
+    &[data-state='on'] {
+      @apply border-brand bg-brand text-white;
+    }
+
+    &[data-state='on']::before {
+      @apply border-brass-soft bg-brand-strong;
+    }
+  }
+
+  /* reka-ui renders pager items as buttons; the current one carries data-selected. */
+  .pager-item {
+    @apply inline-flex h-10 min-w-10 cursor-pointer items-center justify-center rounded-lg border border-line bg-card px-3 text-sm font-medium text-ink hover:bg-brass-soft disabled:cursor-default disabled:text-muted disabled:hover:bg-card;
+
+    &[data-selected] {
+      @apply border-brand bg-brand text-white;
+    }
+  }
+}
