@@ -33,7 +33,7 @@ pnpm exec vp run services:up      # PostgreSQL 19 and Jaeger, in Docker
 pnpm exec vp run db:migrate
 pnpm exec vp run db:seed
 pnpm run dev                      # API on :3000, web on :5173
-pnpm exec vp run ready            # the gate
+pnpm run ready                    # the gate
 pnpm exec vp run db:generate      # after editing packages/db/src/schema.ts
 pnpm --filter @vayo/web dev:mock  # web app on mocks, no API or database
 ```
@@ -62,8 +62,9 @@ locally when behaviour or looks change.
 ## Conventions
 
 - One commit per logical step, `type(scope): subject`, so the history can be replayed.
-- Work is delivered as `git format-patch` files in `patches/` plus a `PLAN.md` with one step per
-  patch. Apply patches with `git am` without opening them.
+- Changes handed back for review are delivered as `git format-patch` files in `patches/` plus a
+  `PLAN.md` with one step per patch; apply them with `git am` without opening them. Commit directly
+  on the branch only when asked to.
 - Few comments: only what the code cannot say.
 - Requests and responses are defined in `packages/contracts` and validated at the boundary; errors
   are `application/problem+json`. Import test APIs from `vite-plus/test`.
@@ -80,12 +81,11 @@ Behaviour that is deliberate:
 
 Off unless `OTEL_ENABLED=true` (see the README). It breaks quietly, so keep these true:
 
-- `src/instrumentation.ts` is loaded with `--import`, ahead of anything that imports `express` or
-  `pg`.
-- `express` is CommonJS imported from ESM, so its spans need the `import-in-the-middle` hook in
-  `apps/api/src/tracing.ts`. Add any newly instrumented package to the hook's `include` list.
-- `import-in-the-middle` must exist once in the dependency tree (the override in
-  `pnpm-workspace.yaml`). With two copies the Express spans vanish without an error.
+- `src/instrumentation.ts` loads with `--import`, ahead of anything importing `express` or `pg`.
+- Express is CommonJS imported from ESM, so its spans need the `import-in-the-middle` hook in
+  `apps/api/src/tracing.ts` — add newly instrumented packages to the hook's `include` list — and
+  that package must exist once in the tree (the override in `pnpm-workspace.yaml`); two copies make
+  the Express spans vanish without an error.
 
 ## Gotchas
 
@@ -97,7 +97,8 @@ Off unless `OTEL_ENABLED=true` (see the README). It breaks quietly, so keep thes
   `$env:KNIP_DISABLE_RAW_TRANSFER='1'; pnpm run ready`
 - The size budgets are for compressed files; the raw JavaScript is far larger.
 - Visual baselines are per platform, `apps/web/visual/baselines/<platform>/<project>/<story>.png`,
-  and only `linux` is committed. The threshold is 0, so update them only for an intended change.
+  and only `linux` is committed. The threshold is 0, so refresh them with `vp run visual:update`
+  only for an intended change.
 - The pre-commit hook checks staged files only. Staging `apps/web/.storybook/preview.ts` on its own
   can fail with TS2882; `VP_GIT_HOOKS=0` skips the hook.
 - With Docker in WSL, a VM restart makes the API answer 500 for a moment. Retry before debugging.
