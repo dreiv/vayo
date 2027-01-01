@@ -10,5 +10,14 @@
   "editor.codeActionsOnSave": {
     "source.fixAll.oxc": "explicit"
   },
-  "npm.scriptRunner": "vp"
+  "npm.scriptRunner": "vp",
+  "search.exclude": {
+    "**/pnpm-lock.yaml": true,
+    "**/coverage/**": true,
+    "**/apps/web/visual/baselines/**": true
+  },
+  "files.watcherExclude": {
+    "**/coverage/**": true,
+    "**/.pnpm-store/**": true
+  }
 }
