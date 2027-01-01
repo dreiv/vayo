@@ -70,7 +70,9 @@ locally when behaviour or looks change.
 
 Behaviour that is deliberate:
 
-- A query containing NUL bytes is a 400; PostgreSQL would otherwise turn it into a 500.
+- A query containing NUL bytes is a 400; PostgreSQL would otherwise turn it into a 500. The web
+  app strips NUL before sending (`apps/web/src/features/search/search-query.ts`), so the 400 is
+  only reachable by direct API clients and tests.
 - The search text and page live in the URL, and the URL drives the query only on the search page.
 - A hotel that fails to load shows an error and a link back, without retrying.
 
@@ -89,8 +91,9 @@ Off unless `OTEL_ENABLED=true` (see the README). It breaks quietly, so keep thes
 
 - The seed has 3 hotels and the web page size is 12, so the pager never shows with dev data. E2E
   fills its own `vayo_e2e` database with 30.
-- knip can crash with `Array buffer allocation failed`. Set `KNIP_DISABLE_RAW_TRANSFER=1` and use
-  `pnpm run ready`, because `vp run` does not pass the variable on. In PowerShell:
+- knip can crash with `Array buffer allocation failed`. Set `KNIP_DISABLE_RAW_TRANSFER=1` in the
+  shell, then run the gate with `pnpm run ready` — it invokes `knip` directly, so the variable is
+  inherited (a `vp run` task would not pass it on). In PowerShell:
   `$env:KNIP_DISABLE_RAW_TRANSFER='1'; pnpm run ready`
 - The size budgets are for compressed files; the raw JavaScript is far larger.
 - Visual baselines are per platform, `apps/web/visual/baselines/<platform>/<project>/<story>.png`,
