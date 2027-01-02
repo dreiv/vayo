@@ -22,9 +22,9 @@ You need Node 26 (see `.node-version`), pnpm 12.31.0 and, for the database, Dock
 ```sh
 pnpm install
 cp apps/api/.env.example apps/api/.env
-pnpm exec vp run services:up
-pnpm exec vp run db:migrate
-pnpm exec vp run db:seed
+vp run services:up
+vp run db:migrate
+vp run db:seed
 pnpm run dev
 ```
 
@@ -41,7 +41,7 @@ pnpm --filter @vayo/web dev:mock
 The API can send OpenTelemetry traces (HTTP, Express and PostgreSQL spans) to Jaeger. It is off unless
 `OTEL_ENABLED=true`, so the tests and `ready` need no collector.
 
-`pnpm exec vp run services:up` also starts Jaeger. Set `OTEL_ENABLED=true` in `apps/api/.env`, then:
+`vp run services:up` also starts Jaeger. Set `OTEL_ENABLED=true` in `apps/api/.env`, then:
 
 ```sh
 pnpm run dev
@@ -69,16 +69,16 @@ pnpm --filter @vayo/web exec playwright install chromium
 Then run the whole gate (format, lint, types, tests, build). The tests need no database.
 
 ```sh
-pnpm exec vp run ready
+vp run ready
 ```
 
 ## End-to-end tests
 
 Playwright drives the built app against the real API and PostgreSQL, with axe accessibility checks.
-With the database running (`pnpm exec vp run services:up`) and Chromium installed:
+With the database running (`vp run services:up`) and Chromium installed:
 
 ```sh
-pnpm exec vp run e2e
+vp run e2e
 ```
 
 It drops and refills its own database, `vayo_e2e`, with the 30 mock hotels, and listens on ports 3100
@@ -87,13 +87,13 @@ end in `_e2e` or `_test`.
 
 ## Quality gates
 
-`pnpm exec vp run ready` also runs `knip` (unused code and dependencies) and `size-limit` (budgets
+`vp run ready` also runs `knip` (unused code and dependencies) and `size-limit` (budgets
 of 250 kB JavaScript and 50 kB CSS, compressed, on the web build).
 
 Lighthouse runs against the production build and the real API, so it needs the database and Chromium:
 
 ```sh
-pnpm exec vp run lighthouse
+vp run lighthouse
 ```
 
 It audits the home page and one hotel page, three runs each, and fails below 0.9 performance, 1.0
@@ -113,7 +113,7 @@ build to `apps/web/storybook-static`.
 
 ## Visual regression
 
-`pnpm exec vp run visual` builds Storybook, compares a screenshot of every story at a desktop viewport
+`vp run visual` builds Storybook, compares a screenshot of every story at a desktop viewport
 (and of the page stories at a phone viewport too), and runs axe on each. It is not part of `ready`.
 
 Baselines are platform-specific, because system fonts render differently on each OS, and live under
@@ -122,7 +122,7 @@ this job: run it locally when you change how a page or component looks. On a pla
 committed baselines, generate your own with:
 
 ```sh
-pnpm exec vp run visual:update
+vp run visual:update
 ```
 
 ## API
